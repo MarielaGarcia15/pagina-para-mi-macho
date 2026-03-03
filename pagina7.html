@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arbolito del amor</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: white;
+    text-align:center;
+    padding:40px;
+}
+
+/* Árbol 
+.tree{
+    position:relative;
+    width:200px;
+    height:250px;
+    margin:40px auto;
+}
+
+.trunk{
+    width:40px;
+    height:150px;
+    background:#6b3e26;
+    margin:0 auto;
+    border-radius:10px;
+}
+
+.heart{
+    width:40px;
+    height:40px;
+    position:absolute;
+    background:red;
+    transform: rotate(-45deg);
+}*/
+
+.heart:before,
+.heart:after{
+    content:"";
+    width:40px;
+    height:40px;
+    background:inherit;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart:before{
+    top:-20px;
+    left:0;
+}
+
+.heart:after{
+    left:20px;
+    top:0;
+}
+
+/* Posiciones corazones 
+.h1{top:10px; left:80px; background:#ff4d6d;}
+.h2{top:40px; left:40px; background:#ff758f;}
+.h3{top:40px; left:120px; background:#ff758f;}
+.h4{top:80px; left:70px; background:#ff4d6d;}
+.h5{top:70px; left:130px; background:#e63946;}
+.h6{top:80px; left:10px; background:#e63946;}*/
+
+.info{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    width:300px;
+    margin:20px auto;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1></h1>
+
+<div class="tree">
+    <div class="heart h1"></div>
+    <div class="heart h2"></div>
+    <div class="heart h3"></div>
+    <div class="heart h4"></div>
+    <div class="heart h5"></div>
+    <div class="heart h6"></div>
+    <div class="trunk"></div>
+</div>
+<a href="pagina2.html">
+<img src="arbol.png" alt="Imagen principal" width="1050">
+</a>
+<div class="info">
+    <p>Llevamos juntitos: <strong id="dias"></strong> días</p>
+    <p>Próximo aniversario en:</p>
+    <p id="contador"></p>
+</div>
+
+<script>
+
+
+const fechaInicio = new Date("2025-12-20T21:00:00");
+
+function actualizarContador(){
+    const ahora = new Date();
+
+    // Calcular días juntos
+    const diferencia = ahora - fechaInicio;
+    const diasJuntos = Math.floor(diferencia / (1000*60*60*24));
+    document.getElementById("dias").textContent = diasJuntos;
+
+    // Próximo aniversario
+    let proximoAniversario = new Date(fechaInicio);
+    proximoAniversario.setFullYear(ahora.getFullYear());
+
+    if (proximoAniversario < ahora){
+        proximoAniversario.setFullYear(ahora.getFullYear() + 1);
+    }
+
+    const tiempoRestante = proximoAniversario - ahora;
+
+    const dias = Math.floor(tiempoRestante / (1000*60*60*24));
+    const horas = Math.floor((tiempoRestante / (1000*60*60)) % 24);
+    const minutos = Math.floor((tiempoRestante / (1000*60)) % 60);
+    const segundos = Math.floor((tiempoRestante / 1000) % 60);
+
+    document.getElementById("contador").textContent =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+</script>
+
+</body>
+
+</html>

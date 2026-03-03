@@ -1,0 +1,1 @@
+const fechaInicio = new Date("2025-15-20T00:00:00");
